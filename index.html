@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiva Kumar Goud — IT Operations Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #E8A830;
+  --accent-dim: rgba(232,168,48,0.15);
+  --accent-border: rgba(232,168,48,0.25);
+}
+[data-theme="dark"] {
+  --bg: #080C1A;
+  --bg2: #0D1226;
+  --bg3: #141930;
+  --bg4: #1B2240;
+  --text: #E4EAFC;
+  --text-2: #8A93B8;
+  --text-3: #556080;
+  --border: rgba(255,255,255,0.055);
+  --border-2: rgba(255,255,255,0.1);
+  --card: rgba(255,255,255,0.028);
+  --nav-bg: rgba(8,12,26,0.88);
+  --shadow: 0 8px 40px rgba(0,0,0,0.55);
+  --glow: 0 0 40px rgba(232,168,48,0.12);
+}
+[data-theme="light"] {
+  --bg: #F5F3EE;
+  --bg2: #ECEAE3;
+  --bg3: #E3E0D8;
+  --bg4: #D8D5CC;
+  --text: #0D1226;
+  --text-2: #505878;
+  --text-3: #8890B0;
+  --border: rgba(0,0,0,0.07);
+  --border-2: rgba(0,0,0,0.13);
+  --card: rgba(255,255,255,0.65);
+  --nav-bg: rgba(245,243,238,0.92);
+  --shadow: 0 8px 40px rgba(0,0,0,0.08);
+  --glow: 0 0 40px rgba(196,120,0,0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ======================== NAV ======================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 68px; padding: 0 6%;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.5s;
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-center {
+  display: flex; gap: 2.5rem; list-style: none; align-items: center;
+}
+.nav-center a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-2); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-center a:hover { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.theme-btn {
+  width: 48px; height: 26px; border-radius: 50px;
+  background: var(--bg3); border: 1px solid var(--border-2);
+  cursor: pointer; position: relative; transition: background 0.3s;
+  flex-shrink: 0;
+}
+.theme-btn::after {
+  content: ''; position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="light"] .theme-btn::after { transform: translateX(22px); }
+
+/* ======================== SECTION BASE ======================== */
+section { position: relative; z-index: 1; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 6%; }
+.s-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.9rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.s-label::after {
+  content: ''; width: 48px; height: 1px;
+  background: var(--accent); opacity: 0.35;
+}
+.s-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+  font-weight: 700; line-height: 1.05;
+  letter-spacing: -0.03em; margin-bottom: 1rem;
+}
+.s-title em { font-style: italic; font-weight: 300; color: var(--text-2); }
+
+/* ======================== HERO ======================== */
+#hero {
+  min-height: 100vh;
+  padding: 0 6%; padding-top: 68px;
+  display: flex; align-items: center;
+}
+.hero-grid {
+  max-width: 1280px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem; align-items: center;
+  padding: 4rem 0;
+}
+.h-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  padding: 0.35rem 0.85rem; border-radius: 4px;
+  margin-bottom: 1.6rem;
+  opacity: 0; animation: up 0.8s ease 0.1s forwards;
+}
+.h-badge::before { content: '▶'; font-size: 0.5rem; }
+.h-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.2rem, 5.5vw, 6.2rem);
+  font-weight: 700; line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: up 0.8s ease 0.3s forwards;
+}
+.h-name em {
+  display: block; font-style: italic; font-weight: 300;
+  color: var(--accent);
+}
+.h-desc {
+  font-size: 1.05rem; color: var(--text-2);
+  line-height: 1.75; max-width: 500px;
+  margin-bottom: 2rem;
+  opacity: 0; animation: up 0.8s ease 0.5s forwards;
+}
+.h-chips {
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: up 0.8s ease 0.65s forwards;
+}
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-3);
+  background: var(--card); border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem; border-radius: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.chip:hover { color: var(--accent); border-color: var(--accent-border); }
+.h-actions {
+  display: flex; gap: 1rem;
+  opacity: 0; animation: up 0.8s ease 0.8s forwards;
+}
+.btn-a {
+  background: var(--accent); color: #080C1A;
+  border: none; padding: 0.85rem 2rem;
+  border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: 'DM Sans', sans-serif; letter-spacing: 0.01em;
+}
+.btn-a:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+.btn-b {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border-2); padding: 0.85rem 2rem;
+  border-radius: 6px; font-size: 0.9rem; font-weight: 400;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-b:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero Right — Stats Panel */
+.hero-panel {
+  opacity: 0; animation: fade 1s ease 1s forwards;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.hstat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+}
+.hstat::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.hstat:hover::after { opacity: 1; }
+.hstat:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.hstat.wide { grid-column: span 2; background: var(--bg3); border-color: var(--accent-border); }
+.hn {
+  font-family: 'Fraunces', serif;
+  font-size: 2.6rem; font-weight: 700;
+  color: var(--accent); line-height: 1;
+  letter-spacing: -0.04em; margin-bottom: 0.35rem;
+}
+.hl { font-size: 0.8rem; color: var(--text-2); line-height: 1.4; }
+.h-ico { font-size: 1.3rem; margin-bottom: 0.7rem; display: block; }
+
+/* ======================== METRICS BAR ======================== */
+#metrics {
+  padding: 5rem 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.metrics-row {
+  max-width: 1280px; margin: 0 auto; padding: 0 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 0; position: relative;
+}
+.metrics-row::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(20% - 1px),
+    var(--border) calc(20% - 1px),
+    var(--border) 20%
+  );
+  pointer-events: none;
+}
+.mcard {
+  text-align: center; padding: 2rem 1.5rem;
+  position: relative;
+}
+.mn {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 700; color: var(--accent);
+  letter-spacing: -0.04em; line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.ml { font-size: 0.78rem; color: var(--text-2); line-height: 1.4; }
+
+/* ======================== ABOUT ======================== */
+#about { padding: 9rem 0; }
+.about-grid {
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  gap: 6rem; align-items: start;
+  margin-top: 3.5rem;
+}
+.about-text p {
+  font-size: 1.05rem; color: var(--text-2);
+  line-height: 1.82; margin-bottom: 1.2rem;
+}
+.about-text p strong { color: var(--text); font-weight: 600; }
+.about-meta { display: flex; flex-direction: column; gap: 0.75rem; }
+.mrow {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem 1.2rem;
+  transition: border-color 0.2s;
+}
+.mrow:hover { border-color: var(--accent-border); }
+.m-ico { font-size: 1.2rem; width: 32px; flex-shrink: 0; }
+.m-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-3); margin-bottom: 0.1rem;
+}
+.m-val { font-size: 0.88rem; color: var(--text); font-weight: 500; }
+
+/* ======================== EXPERIENCE ======================== */
+#experience {
+  padding: 9rem 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+.timeline { margin-top: 4rem; position: relative; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.titem {
+  padding-left: 3rem; padding-bottom: 5rem; position: relative;
+}
+.titem:last-child { padding-bottom: 0; }
+.tdot {
+  position: absolute; left: -5px; top: 10px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg2);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+.tperiod {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.45rem;
+}
+.trole {
+  font-family: 'Fraunces', serif;
+  font-size: 1.65rem; font-weight: 600;
+  letter-spacing: -0.025em; color: var(--text);
+  margin-bottom: 0.2rem; line-height: 1.15;
+}
+.tco { font-size: 0.85rem; color: var(--text-2); margin-bottom: 0.5rem; }
+.tclient {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  padding: 0.2rem 0.65rem; border-radius: 3px; margin-bottom: 1.5rem;
+}
+.t-body {
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem; margin-top: 0.5rem;
+}
+.highlights { display: flex; flex-direction: column; gap: 0.7rem; }
+.hl-item {
+  display: flex; gap: 0.75rem;
+  font-size: 0.88rem; color: var(--text-2); line-height: 1.55;
+}
+.hl-item::before {
+  content: '→'; color: var(--accent);
+  flex-shrink: 0; margin-top: 0.05rem; font-size: 0.8rem;
+}
+.t-metrics {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.65rem; align-content: start;
+}
+.tm {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.8rem 1rem; text-align: center;
+  transition: border-color 0.2s;
+}
+.tm:hover { border-color: var(--accent-border); }
+.tmn {
+  font-family: 'Fraunces', serif;
+  font-size: 1.55rem; font-weight: 700;
+  color: var(--accent); line-height: 1; margin-bottom: 0.2rem;
+}
+.tml { font-size: 0.68rem; color: var(--text-3); line-height: 1.3; }
+
+/* ======================== SKILLS ======================== */
+#skills { padding: 9rem 0; }
+.skills-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem; margin-top: 3rem;
+}
+.sg {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.75rem;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.sg:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.sg-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); display: block; margin-bottom: 1.1rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag {
+  font-size: 0.82rem; color: var(--text-2);
+  background: var(--bg3); border: 1px solid var(--border);
+  padding: 0.28rem 0.7rem; border-radius: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tag:hover { color: var(--accent); border-color: var(--accent-border); }
+
+/* ======================== CERTS ======================== */
+#certifications {
+  padding: 9rem 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+.certs-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem; margin-top: 3rem;
+}
+.cert {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.cert::before {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), rgba(232,168,48,0.2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.cert:hover::before { transform: scaleX(1); }
+.cert:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.cert-icon {
+  width: 46px; height: 46px; border-radius: 10px;
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.cert-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--text); line-height: 1.2;
+}
+.cert-by { font-size: 0.78rem; color: var(--text-2); }
+.cert-yr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: var(--accent); letter-spacing: 0.08em;
+}
+
+/* ======================== ACHIEVEMENTS ======================== */
+#achievements { padding: 9rem 0; }
+.ach-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem; margin-top: 3rem;
+}
+.ach {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.6rem;
+  transition: border-color 0.3s, transform 0.3s;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.ach:hover { border-color: var(--accent-border); transform: translateY(-3px); }
+.ach-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem; font-weight: 700; color: var(--accent);
+  letter-spacing: -0.03em; line-height: 1;
+  white-space: nowrap; flex-shrink: 0;
+}
+.ach-txt { font-size: 0.83rem; color: var(--text-2); line-height: 1.5; }
+
+/* ======================== CONTACT ======================== */
+#contact {
+  padding: 9rem 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+.contact-c { max-width: 780px; margin: 0 auto; text-align: center; }
+.contact-c .s-label { justify-content: center; }
+.contact-c .s-title { font-size: clamp(2.8rem, 5.5vw, 5.5rem); }
+.contact-c .s-title::after { content: none; }
+.contact-desc {
+  font-size: 1.05rem; color: var(--text-2);
+  max-width: 520px; margin: 1.25rem auto 3rem;
+  line-height: 1.75;
+}
+.c-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.c-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 1rem 1.75rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; text-decoration: none;
+  color: var(--text); font-weight: 500; font-size: 0.88rem;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s;
+}
+.c-link:hover {
+  border-color: var(--accent); color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ======================== FOOTER ======================== */
+footer {
+  padding: 1.75rem 6%;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1;
+}
+footer p { font-size: 0.75rem; color: var(--text-3); font-family: 'JetBrains Mono', monospace; }
+.f-status { display: flex; align-items: center; gap: 0.5rem; }
+.f-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* ======================== REVEAL ANIMATIONS ======================== */
+@keyframes up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ======================== RESPONSIVE ======================== */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 4rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  .ach-grid { grid-template-columns: repeat(2, 1fr); }
+  .metrics-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .nav-center { display: none; }
+  .skills-grid, .certs-grid, .ach-grid { grid-template-columns: 1fr; }
+  .t-body { grid-template-columns: 1fr; }
+  .hero-panel { grid-template-columns: 1fr 1fr; }
+  .metrics-row { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">SKG<span>.</span></a>
+  <ul class="nav-center">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme"></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="h-badge">Open to new opportunities</div>
+      <h1 class="h-name">Shiva Kumar<br><em>Goud Takallapally</em></h1>
+      <p class="h-desc">Technical Program Manager &amp; Critical Incident Leader with 10+ years in enterprise banking. I keep large-scale systems running, stakeholders informed, and the same incident from happening twice.</p>
+      <div class="h-chips">
+        <span class="chip">ITIL 4</span>
+        <span class="chip">SAFe Agilist</span>
+        <span class="chip">Scrum Master</span>
+        <span class="chip">Major Incident Management</span>
+        <span class="chip">ITSM</span>
+        <span class="chip">SLA Governance</span>
+        <span class="chip">ServiceNow</span>
+        <span class="chip">Production Support</span>
+      </div>
+      <div class="h-actions">
+        <a href="mailto:nhsrapgoud@gmail.com" class="btn-a">Get in Touch</a>
+        <a href="#experience" class="btn-b">View Experience</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hstat wide">
+        <span class="h-ico">🏦</span>
+        <div class="hn" data-count="10" data-suffix="+">0</div>
+        <div class="hl">Years in enterprise banking technology at Virtusa — embedded at Citi</div>
+      </div>
+      <div class="hstat">
+        <div class="hn"><span data-count="98">0</span>%</div>
+        <div class="hl">SLA compliance sustained across all accounts</div>
+      </div>
+      <div class="hstat">
+        <div class="hn">$<span data-count="4">0</span>M</div>
+        <div class="hl">Annual portfolio responsibility</div>
+      </div>
+      <div class="hstat">
+        <div class="hn" data-count="45" data-suffix="+">0</div>
+        <div class="hl">Enterprise applications owned</div>
+      </div>
+      <div class="hstat">
+        <div class="hn" data-count="60" data-suffix="+">0</div>
+        <div class="hl">Global team members led</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS BAR -->
+<section id="metrics">
+  <div class="metrics-row">
+    <div class="mcard reveal">
+      <div class="mn"><span data-count="25">0</span>%</div>
+      <div class="ml">Reduction in incident resolution time</div>
+    </div>
+    <div class="mcard reveal">
+      <div class="mn"><span data-count="20">0</span>%</div>
+      <div class="ml">Repeat incidents eliminated via RCA</div>
+    </div>
+    <div class="mcard reveal">
+      <div class="mn"><span data-count="35">0</span>%</div>
+      <div class="ml">Faster leadership decision-making</div>
+    </div>
+    <div class="mcard reveal">
+      <div class="mn"><span data-count="22">0</span>%</div>
+      <div class="ml">Ticket backlog reduction</div>
+    </div>
+    <div class="mcard reveal">
+      <div class="mn"><span data-count="18">0</span>%</div>
+      <div class="ml">CSAT improvement via structured frameworks</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="s-label reveal">Background</p>
+    <h2 class="s-title reveal">The person behind<br><em>the uptime.</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I lead critical incident and IT service operations for large-scale enterprise banking environments. My work sits at the intersection of <strong>people, process, and pressure</strong>: keeping systems running, keeping stakeholders calm, and making sure the same incident never happens twice.</p>
+        <p>Most recently through Virtusa at Citi, I managed <strong>45+ enterprise banking applications</strong> across a $4M annual portfolio. I served as the single point of contact for executive communications during high-stakes incidents, the kind of role that demands both operational discipline and the ability to stay composed under sustained pressure.</p>
+        <p>Beyond the metrics, I've built and led global teams, driven continuous improvement programs that measurably changed how organisations respond to failure, and earned trust with C-suite stakeholders through accountable, transparent delivery.</p>
+        <p>I'm open to <strong>Critical Incident Management, ITSM Leadership, and Technical Program Management</strong> roles where operational excellence matters.</p>
+      </div>
+      <div class="about-meta reveal">
+        <div class="mrow">
+          <div class="m-ico">📍</div>
+          <div>
+            <div class="m-key">Location</div>
+            <div class="m-val">Hyderabad, Telangana, India</div>
+          </div>
+        </div>
+        <div class="mrow">
+          <div class="m-ico">🏢</div>
+          <div>
+            <div class="m-key">Current Position</div>
+            <div class="m-val">Lead Software Engineer, Virtusa</div>
+          </div>
+        </div>
+        <div class="mrow">
+          <div class="m-ico">📅</div>
+          <div>
+            <div class="m-key">Experience</div>
+            <div class="m-val">10+ Years in Enterprise Banking</div>
+          </div>
+        </div>
+        <div class="mrow">
+          <div class="m-ico">🎓</div>
+          <div>
+            <div class="m-key">Education</div>
+            <div class="m-val">B.Sc (MECs) — Aurora Degree College</div>
+          </div>
+        </div>
+        <div class="mrow">
+          <div class="m-ico">📧</div>
+          <div>
+            <div class="m-key">Email</div>
+            <div class="m-val">nhsrapgoud@gmail.com</div>
+          </div>
+        </div>
+        <div class="mrow">
+          <div class="m-ico">🔗</div>
+          <div>
+            <div class="m-key">LinkedIn</div>
+            <div class="m-val">shiva-kumargoud-takallapally</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <p class="s-label reveal">Work History</p>
+    <h2 class="s-title reveal">10 years of <em>high-stakes delivery.</em></h2>
+    <div class="timeline">
+
+      <!-- Role 1 -->
+      <div class="titem reveal">
+        <div class="tdot"></div>
+        <div class="tperiod">January 2023 — Present · 2 yrs 5 mos</div>
+        <h3 class="trole">IT Service Desk Manager / Technical Program Manager</h3>
+        <div class="tco">Virtusa · Lead Software Engineer</div>
+        <span class="tclient">🏦 Citi FXLM — Foreign Exchange Local Marketing</span>
+        <div class="t-body">
+          <div class="highlights">
+            <div class="hl-item">Directed end-to-end IT Service Desk operations for 45+ enterprise banking applications, managing a $4M annual portfolio.</div>
+            <div class="hl-item">Primary escalation point for major incidents and executive-level support needs, achieving 98% SLA compliance across a 25+ member global team.</div>
+            <div class="hl-item">Established SLA governance framework with real-time performance dashboards, enabling 35% faster leadership decision-making.</div>
+            <div class="hl-item">Led Incident, Problem, and Major Incident Management with RCA (5 Whys) and service improvement plans, cutting repeat incidents by 20%.</div>
+            <div class="hl-item">Drove automation and self-service initiatives to reduce manual effort, improve first-contact resolution, and enhance end-user experience.</div>
+            <div class="hl-item">Owned vendor management, disaster recovery (DR), and business continuity planning (BCP) across all managed systems.</div>
+          </div>
+          <div class="t-metrics">
+            <div class="tm"><div class="tmn">98%</div><div class="tml">SLA compliance</div></div>
+            <div class="tm"><div class="tmn">35%</div><div class="tml">Faster decisions</div></div>
+            <div class="tm"><div class="tmn">25%</div><div class="tml">Faster resolution</div></div>
+            <div class="tm"><div class="tmn">22%</div><div class="tml">Backlog reduction</div></div>
+            <div class="tm"><div class="tmn">20%</div><div class="tml">Fewer repeat incidents</div></div>
+            <div class="tm"><div class="tmn">$4M</div><div class="tml">Portfolio managed</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="titem reveal">
+        <div class="tdot"></div>
+        <div class="tperiod">January 2020 — December 2022 · 3 yrs</div>
+        <h3 class="trole">IT Operations Lead</h3>
+        <div class="tco">Virtusa · Senior Software Engineer</div>
+        <span class="tclient">🏦 Citi ICG PS MHS — Production Support</span>
+        <div class="t-body">
+          <div class="highlights">
+            <div class="hl-item">Spearheaded IT Service Desk operations for a 60+ member global team, sustaining 98% SLA compliance across regions.</div>
+            <div class="hl-item">Executed escalation management for critical incidents, reducing resolution time by 25% and improving CSAT by 18% through structured frameworks.</div>
+            <div class="hl-item">Built real-time performance dashboards enabling 35% faster decision-making for senior leadership on SLA and incident trends.</div>
+            <div class="hl-item">Pioneered workflow optimisation and automation, reducing ticket backlog by 22% and improving operational efficiency by 25%.</div>
+            <div class="hl-item">Revitalised team performance through coaching, mentoring, and structured feedback, improving resolution quality by 20%.</div>
+            <div class="hl-item">Lowered operational costs by 25% via risk mitigation strategies and Continuous Improvement Programs.</div>
+          </div>
+          <div class="t-metrics">
+            <div class="tm"><div class="tmn">60+</div><div class="tml">Team members led</div></div>
+            <div class="tm"><div class="tmn">18%</div><div class="tml">CSAT improvement</div></div>
+            <div class="tm"><div class="tmn">25%</div><div class="tml">Cost reduction</div></div>
+            <div class="tm"><div class="tmn">20%</div><div class="tml">Better client sat.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 3 -->
+      <div class="titem reveal">
+        <div class="tdot"></div>
+        <div class="tperiod">May 2016 — December 2019 · 3 yrs 8 mos</div>
+        <h3 class="trole">Analyst &amp; Team Lead</h3>
+        <div class="tco">Virtusa · Software Engineer</div>
+        <span class="tclient">🏦 Citi TTS Wintel Applications</span>
+        <div class="t-body">
+          <div class="highlights">
+            <div class="hl-item">Led application support and system maintenance for the TTS Wintel enterprise banking suite, ensuring high availability and minimal disruption.</div>
+            <div class="hl-item">Defined, tracked, and reported KPIs across system performance, team productivity, and delivery consistency.</div>
+            <div class="hl-item">Managed batch processing and automated job scheduling via AutoSys with zero tolerance for unplanned batch failures.</div>
+            <div class="hl-item">Increased on-time delivery by 10% through structured team management, Agile practices, and disciplined project lifecycle execution.</div>
+            <div class="hl-item">Built a high-performance team culture with clear ownership, structured feedback, and continuous skill development initiatives.</div>
+          </div>
+          <div class="t-metrics">
+            <div class="tm"><div class="tmn">10%</div><div class="tml">On-time delivery improvement</div></div>
+            <div class="tm"><div class="tmn">0</div><div class="tml">Unplanned batch failures</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="s-label reveal">Technical Toolkit</p>
+    <h2 class="s-title reveal">Tools of the <em>trade.</em></h2>
+    <div class="skills-grid">
+      <div class="sg reveal">
+        <span class="sg-label">Platforms &amp; Tools</span>
+        <div class="tags">
+          <span class="tag">Jira</span>
+          <span class="tag">ServiceNow</span>
+          <span class="tag">Buganizer</span>
+          <span class="tag">AutoSys</span>
+          <span class="tag">uDeploy</span>
+        </div>
+      </div>
+      <div class="sg reveal">
+        <span class="sg-label">Methodologies</span>
+        <div class="tags">
+          <span class="tag">ITIL 4</span>
+          <span class="tag">SAFe 5</span>
+          <span class="tag">Agile</span>
+          <span class="tag">Scrum</span>
+          <span class="tag">ITSM</span>
+          <span class="tag">SDLC</span>
+        </div>
+      </div>
+      <div class="sg reveal">
+        <span class="sg-label">Monitoring</span>
+        <div class="tags">
+          <span class="tag">ITRS</span>
+          <span class="tag">Vector</span>
+          <span class="tag">Taskflow</span>
+        </div>
+      </div>
+      <div class="sg reveal">
+        <span class="sg-label">Languages / DB</span>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">MS-SQL</span>
+          <span class="tag">Unix</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <p class="s-label reveal">Credentials</p>
+    <h2 class="s-title reveal">Certified to <em>deliver.</em></h2>
+    <div class="certs-grid">
+      <div class="cert reveal">
+        <div class="cert-icon">⚡</div>
+        <div class="cert-name">SAFe 5 Agilist</div>
+        <div class="cert-by">Scaled Agile, Inc.</div>
+        <div class="cert-yr">2023</div>
+      </div>
+      <div class="cert reveal">
+        <div class="cert-icon">🔷</div>
+        <div class="cert-name">ITIL 4 Foundation</div>
+        <div class="cert-by">PeopleCert &amp; Axelos</div>
+        <div class="cert-yr">2022</div>
+      </div>
+      <div class="cert reveal">
+        <div class="cert-icon">🌀</div>
+        <div class="cert-name">Certified Scrum Master</div>
+        <div class="cert-by">Scrum Alliance</div>
+        <div class="cert-yr">2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="wrap">
+    <p class="s-label reveal">Impact by the numbers</p>
+    <h2 class="s-title reveal">Outcomes that <em>speak for themselves.</em></h2>
+    <div class="ach-grid">
+      <div class="ach reveal">
+        <div class="ach-num">98%</div>
+        <div class="ach-txt">SLA compliance sustained across multi-account global teams through structured governance and KPI monitoring</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">25%</div>
+        <div class="ach-txt">Reduction in incident resolution time through structured escalation frameworks and stakeholder coordination</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">35%</div>
+        <div class="ach-txt">Faster decision-making for senior leadership, enabled by real-time performance dashboards</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">25%</div>
+        <div class="ach-txt">Operational cost reduction via risk mitigation and Continuous Improvement Programs</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">22%</div>
+        <div class="ach-txt">Ticket backlog reduction through workflow optimisation and automation of ITSM processes</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">20%</div>
+        <div class="ach-txt">Fewer repeat incidents via root cause analysis (5 Whys) and service improvement plans</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">40%</div>
+        <div class="ach-txt">Reduction in cost basis transfer errors, saving approximately 4 hours per day in operational effort</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">20%</div>
+        <div class="ach-txt">Client satisfaction improvement through delivery excellence, SLA governance, and executive stakeholder engagement</div>
+      </div>
+      <div class="ach reveal">
+        <div class="ach-num">15%</div>
+        <div class="ach-txt">Faster delivery timelines through process improvements and structured project lifecycle management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-c">
+      <p class="s-label reveal">Let's talk</p>
+      <h2 class="s-title reveal">Ready to make<br><em>an impact.</em></h2>
+      <p class="contact-desc reveal">Looking for roles in Critical Incident Management, ITSM Leadership, and Technical Program Management. Open to global opportunities.</p>
+      <div class="c-links reveal">
+        <a href="mailto:nhsrapgoud@gmail.com" class="c-link">📧 nhsrapgoud@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shiva-kumargoud-takallapally" target="_blank" class="c-link">🔗 LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Shiva Kumar Goud Takallapally</p>
+  <div class="f-status">
+    <div class="f-dot"></div>
+    <p>Hyderabad, India — Open to global roles</p>
+  </div>
+</footer>
+
+<script>
+const btn = document.getElementById('themeBtn');
+const html = document.documentElement;
+btn.addEventListener('click', () => {
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (i % 5) * 0.08 + 's';
+      e.target.classList.add('in');
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+function animCount(el, to, dur) {
+  const start = performance.now();
+  const suffix = el.dataset.suffix || '';
+  (function tick(now) {
+    const t = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.floor(ease * to) + suffix;
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = to + suffix;
+  })(start);
+}
+
+const co = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      animCount(el, parseInt(el.dataset.count), 1600);
+      co.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+</script>
+</body>
+</html>
